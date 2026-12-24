@@ -1,5 +1,5 @@
 # Steckbrief
 
-- **Spielname:** noch geheim
-- **Lieblingswerkzeug:** noch geheim
-- **Das will ich mit GitHub bauen:** noch geheim
+- **Spielname:** Quest-Starter
+- **Lieblingswerkzeug:** 3D-Drucker
+- **Das will ich mit GitHub bauen:** kleine Webseiten
