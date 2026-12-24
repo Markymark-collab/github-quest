@@ -1,0 +1,40 @@
+name: Spielleiter
+
+# Läuft nach jeder Aktion, die für ein Level zählen kann. Von Hand: Actions > Spielleiter > Run workflow.
+on:
+  push:
+  issues:
+    types: [opened, edited, labeled, unlabeled, closed, reopened]
+  issue_comment:
+    types: [created, edited]
+  pull_request:
+    types: [opened, edited, synchronize, closed]
+  pull_request_review_comment:
+    types: [created]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+# Nie zwei Läufe gleichzeitig, sonst entstünde ein Level doppelt.
+concurrency:
+  group: spielleiter
+
+jobs:
+  pruefen:
+    # Nur der Besitzer spielt. Fremde Issues und Kommentare starten nichts.
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Immer der Stand von main, auch wenn die Aktion auf einem anderen Branch war.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - run: node quest/start.js
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          HAUPTZWEIG: ${{ github.event.repository.default_branch }}
