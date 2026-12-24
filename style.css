@@ -1,0 +1,97 @@
+/* Y2K-Look wie beim Druckkosten-Rechner: Cerulean, Chrom, leuchtende Anzeige. */
+:root {
+  color-scheme: light;
+  --cerulean: #007ba7;
+  --tief: #00527a;
+  --nacht: #00263d;
+  --leuchten: #7fe9ff;
+  --chrom: linear-gradient(180deg, #ffffff 0%, #dcebf4 42%, #b4cfdf 50%, #d3e6f0 78%, #f6fbfe 100%);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--tief); }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 1.5rem 1rem 3rem;
+  background: linear-gradient(180deg, var(--tief), var(--cerulean) 45%, var(--tief));
+  color: #ffffff;
+  font: 1rem/1.5 Verdana, Tahoma, system-ui, sans-serif;
+}
+
+main { max-width: 60rem; margin: 0 auto; }
+h1 { margin: 0; font-size: clamp(1.75rem, 8vw, 3rem); line-height: 1.1; text-shadow: 0 2px 0 var(--nacht); }
+h1 + p { margin: 0.5rem 0 1.5rem; }
+h2 { margin: 2rem 0 0.75rem; font-size: 1.25rem; }
+
+.anzeige {
+  padding: 1rem;
+  border: 3px solid #cfe2ed;
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, #0a4f74 0%, #003a5a 48%, var(--nacht) 50%, #003552 100%);
+  box-shadow: 0 0 0 1px #5f8fa9, 0 4px 10px rgb(0 38 61 / 45%);
+  color: var(--leuchten);
+}
+#stand { margin: 0; font-size: 1.125rem; font-weight: 700; }
+
+progress {
+  width: 100%;
+  height: 1rem;
+  margin: 0.75rem 0 0;
+  border: 1px solid #5f8fa9;
+  border-radius: 0.5rem;
+  background: var(--nacht);
+  overflow: hidden;
+  appearance: none;
+}
+progress::-webkit-progress-bar { background: var(--nacht); }
+progress::-webkit-progress-value { background: linear-gradient(180deg, #d5f8ff, var(--leuchten) 45%, #2fb4d6 50%, #6fdcf5); }
+progress::-moz-progress-bar { background: linear-gradient(180deg, #d5f8ff, var(--leuchten) 45%, #2fb4d6 50%, #6fdcf5); }
+
+#weiter:not([hidden]) {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--chrom);
+  color: var(--nacht);
+  font-weight: 700;
+  text-decoration: none;
+}
+#weiter:hover { filter: brightness(1.06); }
+
+ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+
+.level { display: flex; gap: 1rem; padding: 1rem; border: 1px solid #6fa3bd; border-radius: 1.25rem; background: #004468; }
+.level h3 { margin: 0; font-size: 1rem; }
+.level p { margin: 0.25rem 0 0; font-size: 0.875rem; }
+.level a { color: inherit; }
+.zustand { font-weight: 700; }
+
+.abzeichen {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 2px dashed #8fb9cd;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.dran, .geschafft { border-color: #ffffff; background: var(--chrom); box-shadow: 0 4px 10px rgb(0 38 61 / 45%); color: var(--nacht); }
+.dran { outline: 3px solid var(--leuchten); outline-offset: 2px; }
+.dran .abzeichen { border: 2px solid var(--cerulean); background: #ffffff; color: var(--tief); }
+.geschafft .abzeichen {
+  border: 2px solid #ffffff;
+  background: radial-gradient(circle at 35% 25%, #ffffff 0 8%, #35b9e0 30%, var(--tief) 75%);
+  box-shadow: 0 0 0 2px var(--tief), 0 0 12px var(--leuchten);
+  color: #ffffff;
+  text-shadow: 0 1px 2px var(--nacht);
+}
+
+a:focus-visible { outline: 3px solid var(--leuchten); outline-offset: 3px; }
+.dran a:focus-visible, .geschafft a:focus-visible { outline-color: var(--tief); }
+.klein { margin-top: 2rem; font-size: 0.8125rem; }

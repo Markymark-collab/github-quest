@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub-Quest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>GitHub-Quest</h1>
+      <p>Zwölf Level, ein echtes Repository. Du lernst GitHub, indem du es benutzt.</p>
+    </header>
+
+    <section class="anzeige" aria-live="polite">
+      <p id="stand">Spielstand wird geladen …</p>
+      <progress id="balken" max="12" value="0" aria-label="Geschaffte Level"></progress>
+      <a id="weiter" hidden></a>
+    </section>
+
+    <div id="karte"></div>
+
+    <p class="klein">Der Spielstand kommt direkt aus den Issues auf GitHub. Nach einer erledigten Mission die Seite neu laden.</p>
+  </main>
+  <script src="quest/level.js"></script>
+  <script src="karte.js"></script>
+</body>
+</html>
